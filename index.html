@@ -139,6 +139,24 @@
       color: var(--accent);
     }
 
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      margin-top: 24px;
+      padding: 0 24px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .cta:hover { background: #3A332D; }
+    .cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .cta-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+
     .screens {
       padding: 48px 0 24px;
     }
@@ -246,6 +264,8 @@
         <h1>RoofOps</h1>
         <p class="pitch">A quoting and job app for Irish roofing crews.</p>
         <p class="status">On TestFlight, built in Cork with Grok.</p>
+        <a class="cta" href="https://testflight.apple.com/join/GUmh1TuU" rel="noopener">Try it on TestFlight</a>
+        <p class="cta-note">Free. Needs an iPhone with the TestFlight app.</p>
       </section>
 
       <section class="screens" id="screens">
