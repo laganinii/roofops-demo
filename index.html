@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoofOps — quoting and jobs for Irish roofing crews</title>
+  <meta name="description" content="RoofOps is a quoting and job app for Irish roofing crews. On TestFlight, built in Cork with Grok.">
+  <link rel="canonical" href="https://roofops-demo.vercel.app/">
+  <meta name="theme-color" content="#F3EFE9">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IE">
+  <meta property="og:site_name" content="RoofOps">
+  <meta property="og:title" content="RoofOps — quoting and jobs for Irish roofing crews">
+  <meta property="og:description" content="A quoting and job app for Irish roofing crews. On TestFlight, built in Cork with Grok.">
+  <meta property="og:url" content="https://roofops-demo.vercel.app/">
+  <meta property="og:image" content="https://roofops-demo.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RoofOps app screens on a demo page: Today and New Estimate, with sample data.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RoofOps — quoting and jobs for Irish roofing crews">
+  <meta name="twitter:description" content="A quoting and job app for Irish roofing crews. On TestFlight, built in Cork with Grok.">
+  <meta name="twitter:image" content="https://roofops-demo.vercel.app/og.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #F3EFE9;
+      --ink: #1C1917;
+      --muted: #5E574F;
+      --accent: #F66D20;
+      --accent-ink: #FFFFFF;
+      --surface: #FFFFFF;
+      --line: #E4DDD4;
+      --bezel: #1C1917;
+      --shadow: 0 24px 48px rgba(28, 25, 23, 0.12);
+      --radius-phone: 28px;
+      --radius-screen: 22px;
+      --content: 1120px;
+      --font: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    html:focus-within { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover { color: var(--ink); }
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 12px;
+      z-index: 10;
+    }
+    .skip:focus { top: 12px; }
+
+    .wrap {
+      width: min(var(--content), 100% - 40px);
+      margin-inline: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: inherit;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+    }
+    .gh {
+      font-size: 15px;
+      font-weight: 500;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .hero {
+      padding: 48px 0 16px;
+      max-width: 36em;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(40px, 7vw, 72px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .pitch {
+      margin: 0 0 16px;
+      font-size: clamp(19px, 2.4vw, 22px);
+      line-height: 1.4;
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .status {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .screens {
+      padding: 48px 0 24px;
+    }
+    .screens h2 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .note {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .row {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 20px;
+      padding-bottom: 16px;
+      margin-inline: calc(50% - 50vw);
+      padding-inline: max(20px, calc((100vw - var(--content)) / 2));
+      -webkit-overflow-scrolling: touch;
+    }
+    .row::-webkit-scrollbar { height: 8px; }
+    .row::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: 99px;
+    }
+    figure {
+      margin: 0;
+      flex: 0 0 220px;
+      scroll-snap-align: start;
+    }
+    .phone {
+      background: var(--bezel);
+      border-radius: var(--radius-phone);
+      padding: 8px;
+      box-shadow: var(--shadow);
+    }
+    .phone img, .phone picture {
+      width: 100%;
+      border-radius: var(--radius-screen);
+    }
+    figcaption {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--muted);
+      overflow-wrap: break-word;
+    }
+    figcaption strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer p { margin: 0; }
+
+    @media (min-width: 960px) {
+      .row {
+        overflow: visible;
+        margin-inline: 0;
+        padding-inline: 0;
+        justify-content: space-between;
+      }
+      figure { flex: 1 1 0; min-width: 0; max-width: 200px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html:focus-within { scroll-behavior: auto; }
+      .row { scroll-snap-type: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#screens">Skip to screenshots</a>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">
+        <img src="/icons/icon-192.png" width="36" height="36" alt="">
+        RoofOps
+      </a>
+      <a class="gh" href="https://github.com/laganinii">github.com/laganinii</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>RoofOps</h1>
+        <p class="pitch">A quoting and job app for Irish roofing crews.</p>
+        <p class="status">On TestFlight, built in Cork with Grok.</p>
+      </section>
+
+      <section class="screens" id="screens">
+        <h2>App screens</h2>
+        <p class="note">Real screens from the current app, filled with sample demo data.</p>
+        <div class="row">
+          <figure>
+            <div class="phone">
+              <picture>
+                <source type="image/webp" srcset="/screens/today.webp">
+                <img src="/screens/today.png" width="880" height="1912" alt="RoofOps Today screen, sample data: Dublin weather and the day’s jobs.">
+              </picture>
+            </div>
+            <figcaption>
+              <strong>Today</strong>
+              Weather and the day’s jobs
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <picture>
+                <source type="image/webp" srcset="/screens/jobs.webp">
+                <img src="/screens/jobs.png" width="880" height="1912" alt="RoofOps Jobs screen, sample data: leads and jobs in a pipeline.">
+              </picture>
+            </div>
+            <figcaption>
+              <strong>Jobs</strong>
+              Every lead in one pipeline
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <picture>
+                <source type="image/webp" srcset="/screens/quote.webp">
+                <img src="/screens/quote.png" width="880" height="1912" alt="RoofOps New Estimate screen: roof area, materials and Irish pricing, with sample details.">
+              </picture>
+            </div>
+            <figcaption>
+              <strong>New quote</strong>
+              Area, materials and Irish VAT
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <picture>
+                <source type="image/webp" srcset="/screens/job.webp">
+                <img src="/screens/job.png" width="880" height="1912" alt="RoofOps job detail screen, sample data: site, photos, timeline and job numbers.">
+              </picture>
+            </div>
+            <figcaption>
+              <strong>Job</strong>
+              Photos, notes and the numbers
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="phone">
+              <picture>
+                <source type="image/webp" srcset="/screens/stock.webp">
+                <img src="/screens/stock.png" width="880" height="1912" alt="RoofOps Materials screen, sample stock levels for tiles, slates and membranes.">
+              </picture>
+            </div>
+            <figcaption>
+              <strong>Stock</strong>
+              Materials on hand
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>On TestFlight, built in Cork with Grok.</p>
+      <p><a href="https://github.com/laganinii">More work on GitHub</a></p>
+    </footer>
+  </div>
+</body>
+</html>
